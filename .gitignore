@@ -1,3 +1,22 @@
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Credentials and secrets
+secrets/
+*.pem
+*.key
+
+# Backups and databases
+*.bak
+*.backup
+*.sqlite
+*.db
+
+# Logs
+*.log
 # See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
 
 # Compiled output
