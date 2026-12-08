@@ -236,7 +236,7 @@ values ('&lt;id da empresa&gt;', '&lt;id do usuário&gt;', 'owner');</code>
             <div class="mode-col">
               <h3>Demonstração</h3>
               <ul>
-                <li>Dados em memória com a empresa Vértex Serviços e os holerites de ago/set/out 2026.</li>
+                <li>Dados fictícios em memória para demonstração (ago–out/2026).</li>
                 <li>Salvam na sessão atual apenas: recarregar a página desfaz tudo.</li>
                 <li>Login dispensado; qualquer acesso entra como usuário de demonstração.</li>
                 <li>Botão "Restaurar dados" recomeça o cenário original.</li>
@@ -378,7 +378,7 @@ export class ConnectionScreenComponent {
 
   resetDemo(): void {
     this.data.resetDemo();
-    this.toast.success('Cenário de demonstração restaurado (empresa Vértex Serviços, ago–out/2026).');
+    this.toast.success('Cenário fictício de demonstração restaurado (ago–out/2026).');
   }
 
   syncLabel(): string {

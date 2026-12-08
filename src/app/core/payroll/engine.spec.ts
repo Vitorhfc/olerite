@@ -1,12 +1,12 @@
 import { calculatePayroll, progressiveContribution } from './engine';
 import { HOLERITE_VECTORS } from './holerite-vectors';
-import { OBSERVED_INSS_BRACKETS } from './parameter-defaults';
+import { DEMO_INSS_BRACKETS } from './parameter-defaults';
 import { parseDuration, formatDuration, projectMinutes } from './duration';
 import { roundMoney } from './money';
 
 describe('motor de cálculo reverso', () => {
   for (const vector of HOLERITE_VECTORS) {
-    it(`reproduz o holerite ${vector.id} (${vector.competency})`, () => {
+    it(`calcula o vetor de referência ${vector.id} (${vector.competency})`, () => {
       const result = calculatePayroll(vector.parameters, vector.time);
 
       expect(result.gross).toBeCloseTo(vector.expected.gross, 2);
@@ -30,13 +30,13 @@ describe('motor de cálculo reverso', () => {
   }
 
   it('trunca por faixa, não apenas o total', () => {
-    const october = progressiveContribution(1711.99, OBSERVED_INSS_BRACKETS);
+    const october = progressiveContribution(1711.99, DEMO_INSS_BRACKETS);
     expect(october.amount).toBe(129.75);
     expect(october.trace).toEqual(['1.621,00 × 7.5% = 121,57', '90,99 × 9% = 8,18']);
   });
 
   it('avisa quando a base passa da última faixa cadastrada', () => {
-    const result = progressiveContribution(3200, OBSERVED_INSS_BRACKETS);
+    const result = progressiveContribution(3200, DEMO_INSS_BRACKETS);
     expect(result.exceedsTable).toBeTrue();
     expect(result.highestLimit).toBe(2902.84);
   });

@@ -375,7 +375,7 @@ const EXPORT_OPTIONS: { key: ExportKey; label: string; hint: string }[] = [
 ];
 
 const RULE_NOTE =
-  'Referência de cálculo do Olerite — não é regra oficial da empresa. Valores reproduzidos dos recibos analisados; edite em /regras.';
+  'Referência de cálculo do Olerite — não é regra oficial da empresa. Valores reproduzidos dos valores de referência; edite em /regras.';
 
 const TIME_SOURCE_LABELS: Record<TimeRecord['source'], string> = {
   manual: 'Digitado no sistema',
@@ -2412,10 +2412,10 @@ export class SpreadsheetsScreenComponent implements OnInit {
 
     return [
       example('employees', {
-        registration: '039609',
-        fullName: 'Ana Beatriz Nogueira',
+        registration: 'DEMO-001',
+        fullName: 'Funcionário Demonstração 01',
         roleTitle: 'Operadora de Telemarketing',
-        cpf: '000.000.000-00',
+        cpf: '',
         admissionDate: '2026-08-15',
         terminationDate: '',
         email: '',
@@ -2424,8 +2424,8 @@ export class SpreadsheetsScreenComponent implements OnInit {
         notes: 'Linha de exemplo',
       }),
       example('assignments', {
-        registration: '039609',
-        employeeName: 'Ana Beatriz Nogueira',
+        registration: 'DEMO-001',
+        employeeName: 'Funcionário Demonstração 01',
         projectName: 'Telemarketing Receptivo',
         projectCode: 'TMK-01',
         jobFunction: 'Operadora',
@@ -2435,8 +2435,8 @@ export class SpreadsheetsScreenComponent implements OnInit {
         active: true,
       }),
       example('time', {
-        registration: '039609',
-        employeeName: 'Ana Beatriz Nogueira',
+        registration: 'DEMO-001',
+        employeeName: 'Funcionário Demonstração 01',
         projectName: 'Telemarketing Receptivo',
         competency,
         normalMinutes: '114:51',
@@ -2480,8 +2480,8 @@ export class SpreadsheetsScreenComponent implements OnInit {
         target: '',
       }),
       example('receipts', {
-        registration: '039609',
-        employeeName: 'Ana Beatriz Nogueira',
+        registration: 'DEMO-001',
+        employeeName: 'Funcionário Demonstração 01',
         roleTitle: 'Operadora de Telemarketing',
         competency,
         gross: 1724.0,

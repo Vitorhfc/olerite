@@ -14,8 +14,8 @@ import {
   setAppliesTo,
 } from '../../core/payroll/engine';
 import {
-  OBSERVED_INSS_BRACKETS,
-  OBSERVED_PARAMETERS,
+  DEMO_INSS_BRACKETS,
+  DEMO_PARAMETERS,
   UNKNOWN_RULES,
 } from '../../core/payroll/parameter-defaults';
 import type {
@@ -48,7 +48,7 @@ import { BrlPipe, CompetencyPipe } from '../../shared/pipes/format.pipes';
  * Tela de regras e parâmetros.
  *
  * Premissa da produto: as regras oficiais não existem. O que há são hipóteses que
- * reproduzem os três recibos analisados, cada uma editável e marcada com a origem.
+ * reproduzem os três valores de referência, cada uma editável e marcada com a origem.
  * Por isso toda linha desta tela precisa dizer QUEM definiu o valor e DE ONDE ele veio.
  */
 
@@ -805,7 +805,7 @@ function rowsFromBrackets(brackets: InssBracket[]): InssRowForm[] {
             </button>
             <p class="hint" style="margin-top: 8px">
               Os passos abaixo são a sequência fixa do motor. Eles não são regra da empresa: a sequência é a que
-              reproduz os recibos analisados.
+              reproduz os valores de referência.
             </p>
           </footer>
         </section>
@@ -1740,8 +1740,8 @@ export class RulesScreenComponent implements OnInit {
     return options.find((set) => set.id === id) ?? options[0] ?? null;
   });
 
-  readonly observedBracketCount = () => OBSERVED_INSS_BRACKETS.length;
-  readonly lastObservedCeiling = () => OBSERVED_INSS_BRACKETS[OBSERVED_INSS_BRACKETS.length - 1].to ?? 0;
+  readonly observedBracketCount = () => DEMO_INSS_BRACKETS.length;
+  readonly lastObservedCeiling = () => DEMO_INSS_BRACKETS[DEMO_INSS_BRACKETS.length - 1].to ?? 0;
 
   readonly inssBrackets = computed<InssBracket[]>(() =>
     this.inssRows().map((row) => ({
@@ -1917,7 +1917,7 @@ export class RulesScreenComponent implements OnInit {
   }
 
   originFor(key: keyof PayrollParameters): ParameterOrigin {
-    return this.resolved().origins?.[key] ?? OBSERVED_PARAMETERS.origins?.[key] ?? 'manual';
+    return this.resolved().origins?.[key] ?? DEMO_PARAMETERS.origins?.[key] ?? 'manual';
   }
 
   displayValue(field: FieldSpec, value: unknown): string {
@@ -2227,9 +2227,9 @@ export class RulesScreenComponent implements OnInit {
         competencyFrom: null,
         competencyTo: null,
         priority: 0,
-        overrides: { inssBrackets: structuredClone(OBSERVED_INSS_BRACKETS) },
+        overrides: { inssBrackets: structuredClone(DEMO_INSS_BRACKETS) },
         origins: { inssBrackets: 'receipt' },
-        notes: `Faixas que reproduzem os três recibos (${money(0)} a ${money(this.lastObservedCeiling())}). Demais faixas da tabela oficial ainda não comprovadas.`,
+        notes: `Faixas usadas nos três cenários sintéticos (${money(0)} a ${money(this.lastObservedCeiling())}). Demais faixas da tabela oficial ainda não comprovadas.`,
       };
       await this.data.save('parameterSets', set);
       this.toast.success('Tabela INSS da empresa criada a partir das faixas dos recibos.');

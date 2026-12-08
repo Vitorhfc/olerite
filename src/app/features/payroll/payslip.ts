@@ -654,7 +654,7 @@ export class PayslipComponent implements OnInit {
       return `Base importada do recibo${irrf === null ? ' — sem retenção destacada no documento' : ` — retenção de ${irrf.toFixed(2)} R$`}.`;
     }
     if (irrf !== null) {
-      return 'A fórmula da base de IRRF não é comprovada pelos recibos analisados: o valor retido foi importado do recibo e nada foi presumido.';
+      return 'A fórmula da base de IRRF não é comprovada pelos valores de referência: o valor retido foi importado do recibo e nada foi presumido.';
     }
     return 'Sem IRRF na competência e sem base informada — a fórmula da base segue pendente de comprovação.';
   }

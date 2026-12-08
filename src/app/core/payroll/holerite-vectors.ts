@@ -1,10 +1,10 @@
 import type { PayrollParameters } from '../domain/models';
-import { OBSERVED_PARAMETERS } from './parameter-defaults';
+import { DEMO_PARAMETERS } from './parameter-defaults';
 import type { TimeSummary } from './engine';
 
 /**
- * Vetores de teste do §7 do documento de regras.
- * Servem duas funções: testes automatizados do motor e massa de dados da demonstração.
+ * Vetores numéricos sintéticos de teste.
+ * Servem aos testes automatizados do motor e à massa de dados da demonstração.
  */
 export interface HoleriteVector {
   id: 'A' | 'B' | 'C';
@@ -28,16 +28,16 @@ export interface HoleriteVector {
 }
 
 const withParams = (patch: Partial<PayrollParameters>): PayrollParameters => ({
-  ...OBSERVED_PARAMETERS,
+  ...DEMO_PARAMETERS,
   ...patch,
-  origins: { ...OBSERVED_PARAMETERS.origins, ...(patch.origins ?? {}) },
+  origins: { ...DEMO_PARAMETERS.origins, ...(patch.origins ?? {}) },
 });
 
 export const HOLERITE_VECTORS: HoleriteVector[] = [
   {
     id: 'A',
     competency: '2026-08',
-    label: 'Agosto/2026 — admissão em 15/08, mês proporcional',
+    label: 'Agosto/2026 — admissão fictícia no meio do mês',
     parameters: withParams({ payableDays: 16, vrAmount: 12.7, bonusAmount: null }),
     time: null,
     expected: {
@@ -53,7 +53,7 @@ export const HOLERITE_VECTORS: HoleriteVector[] = [
   {
     id: 'B',
     competency: '2026-09',
-    label: 'Setembro/2026 — hora extra 100% e DSR',
+    label: 'Setembro/2026 — cenário sintético com hora extra e DSR',
     parameters: withParams({ bonusAmount: 77.0, vrAmount: 55.88, dsrFactor: 0.25 }),
     time: {
       lateMinutes: 1033,
@@ -79,7 +79,7 @@ export const HOLERITE_VECTORS: HoleriteVector[] = [
   {
     id: 'C',
     competency: '2026-10',
-    label: 'Outubro/2026 — atraso de 1h20 e bônus',
+    label: 'Outubro/2026 — cenário sintético com atraso e bônus',
     parameters: withParams({ bonusAmount: 103.0, vrAmount: 55.88 }),
     time: {
       lateMinutes: 80,
@@ -101,7 +101,7 @@ export const HOLERITE_VECTORS: HoleriteVector[] = [
   },
 ];
 
-/** Totais do espelho de ponto 21/09/2026–19/10/2026, guardados como evidência. */
+/** Amostra sintética de espelho de ponto para testes e demonstração. */
 export const TIME_MIRROR_SAMPLE = {
   period: '2026-09-21/2026-10-19',
   closeOn: '2026-10-20',

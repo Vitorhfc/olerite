@@ -71,8 +71,8 @@ const SOURCE_BADGES: Record<ItemSource, string> = {
 
 const BASE_CODES = new Set(['SALARIO', 'BONUS', 'DSR_HE', 'ATRASO', 'AFAST_PREV']);
 
-/** Os três recibos reverse engineered pertencem a esta matrícula: é a única linha com comparação de referência. */
-const RECEIPT_SAMPLE_REGISTRATION = '039609';
+/** Os vetores sintéticos pertencem a esta matrícula de demonstração: é a única linha com comparação de referência. */
+const RECEIPT_SAMPLE_REGISTRATION = 'DEMO-001';
 
 type ReceiptKey = 'gross' | 'discounts' | 'net' | 'inss' | 'fgts';
 
@@ -761,7 +761,7 @@ function stamp(value: string): string {
     }
 
     @if (receiptTarget(); as target) {
-      <olerite-modal size="wide" title="Conferir contra o recibo real" [subtitle]="target.name + ' · matrícula ' + target.registration" (closed)="receiptTarget.set(null)">
+      <olerite-modal size="wide" title="Conferir contra valores de referência" [subtitle]="target.name + ' · matrícula ' + target.registration" (closed)="receiptTarget.set(null)">
         <p class="hint">
           Digite os totais como aparecem no recibo em papel. A comparação mostra a diferença em centavos e não altera
           nada: para corrigir o cálculo use o ajuste manual por rubrica.
@@ -770,7 +770,7 @@ function stamp(value: string): string {
         @if (reference(); as vector) {
           <div class="banner banner-info" style="margin: 14px 0">
             <olerite-icon name="document" [size]="15" />
-            <span class="grow">Recibo real documentado para esta competência: {{ vector.label }}.</span>
+            <span class="grow">Valores sintéticos de referência para esta competência: {{ vector.label }}.</span>
             <button type="button" class="btn btn-sm" (click)="useReference()">
               <olerite-icon name="baixar" [size]="13" />
               Preencher com o recibo de referência
@@ -998,7 +998,7 @@ export class RunDetailComponent implements OnInit {
   });
 
   /**
-   * Totais do recibo real já documentado para a competência (vetores do holerite).
+   * Totais sintéticos de referência para a competência (vetores de teste).
    * Só faz sentido para a matrícula analisada na inversão — nas demais linhas fica oculto.
    */
   readonly reference = computed(() => {
@@ -1028,7 +1028,7 @@ export class RunDetailComponent implements OnInit {
       list.push({
         code: 'pending',
         title: `${pending.length} linha(s) pendentes de conferência`,
-        detail: 'Compare contra o recibo real antes de fechar a folha.',
+        detail: 'Compare contra os documentos oficiais antes de fechar a folha.',
         tone: 'info',
       });
     }
@@ -1085,7 +1085,7 @@ export class RunDetailComponent implements OnInit {
   }
 
   headerHint(run: PayrollRun): string {
-    return `Valores apurados pelo motor a partir do ponto e dos parâmetros vigentes — conferir cada linha contra o recibo real antes de fechar. Status: ${RUN_STATUS_LABELS[run.status]}.`;
+    return `Valores apurados pelo motor a partir do ponto e dos parâmetros vigentes — conferir cada linha contra os documentos oficiais antes de fechar. Status: ${RUN_STATUS_LABELS[run.status]}.`;
   }
 
   cycleText(run: PayrollRun): string {

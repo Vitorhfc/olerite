@@ -73,7 +73,7 @@ const RUN_STATUS: Record<string, PayrollRun['status']> = {
   '2026-10': 'calculated',
 };
 
-/** Base da demonstração: cadastros + as três competências dos holerites analisados. */
+/** Base da demonstração: cadastros + as três competências dos cenários de demonstração. */
 export function buildDemoDb(): Db {
   const db: Db = {
     ...emptyDb(),

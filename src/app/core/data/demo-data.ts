@@ -11,15 +11,15 @@ import type {
   RubricTemplate,
   TimeRecord,
 } from '../domain/models';
-import { OBSERVED_INSS_BRACKETS, OBSERVED_PARAMETERS } from '../payroll/parameter-defaults';
+import { DEMO_INSS_BRACKETS, DEMO_PARAMETERS } from '../payroll/parameter-defaults';
 import { HOLERITE_VECTORS } from '../payroll/holerite-vectors';
 
 /**
  * Massa de dados da demonstração.
  *
- * O funcionário 039609 e as competências 2026-08/09/10 reproduzem os holerites
- * analisados; os demais registros são sintéticos, para mostrar projeto com
- * vários funcionários e recebimentos configurados por projeto.
+ * Os nomes, matrículas e dados cadastrais desta massa foram substituídos por identificadores
+ * demonstrativos. Os vetores numéricos de cálculo permanecem como fixtures dos testes. 
+ * Não usar esta massa como folha real.
  */
 
 const COMPANY_ID = 'c0000000-0000-4000-8000-000000000001';
@@ -30,9 +30,9 @@ const PROJECT_CAM = 'f0000000-0000-4000-8000-000000000003';
 
 export const demoCompany: Company = {
   id: COMPANY_ID,
-  name: 'Vértex Serviços',
-  legalName: 'Vértex Serviços de Contato Ltda.',
-  taxId: '12.345.678/0001-90',
+  name: 'Empresa Demonstração',
+  legalName: 'Empresa Demonstração Ltda.',
+  taxId: null,
   fiscalDay: 30,
   hourDivisor: 180,
 };
@@ -45,7 +45,7 @@ export const demoProjects: Project[] = [
     code: 'TMK-01',
     description: 'Atendimento ativo e receptivo, ciclo de ponto fechando no dia 20.',
     status: 'active',
-    clientName: 'Contatec',
+    clientName: 'Cliente A',
     startsOn: '2025-01-06',
   },
   {
@@ -65,18 +65,18 @@ export const demoProjects: Project[] = [
     code: 'CAM-03',
     description: 'Equipe externa com jornada e adicional em discussão.',
     status: 'paused',
-    clientName: 'Logprima',
+    clientName: 'Cliente B',
     startsOn: '2024-11-01',
   },
 ];
 
 export const demoEmployees: Employee[] = [
-  emp('e0000000-0000-4000-8000-000000000001', '039609', 'Ana Beatriz Nogueira', 'Operadora de Telemarketing', '2026-08-15'),
-  emp('e0000000-0000-4000-8000-000000000002', '039610', 'Bruno Carvalho Alves', 'Analista Administrativo', '2025-03-03'),
-  emp('e0000000-0000-4000-8000-000000000003', '039611', 'Camila Rocha Pinto', 'Operadora de Telemarketing', '2026-01-12'),
-  emp('e0000000-0000-4000-8000-000000000004', '039612', 'Diego Farias Lima', 'Supervisor de Operações', '2024-07-01'),
-  emp('e0000000-0000-4000-8000-000000000005', '039613', 'Elisa Martins Souza', 'Atendente', '2026-02-18'),
-  emp('e0000000-0000-4000-8000-000000000006', '039614', 'Fábio Nunes Ribeiro', 'Auxiliar Logístico', '2023-11-20'),
+  emp('e0000000-0000-4000-8000-000000000001', 'DEMO-001', 'Funcionário Demonstração 01', 'Operadora de Telemarketing', '2026-08-15'),
+  emp('e0000000-0000-4000-8000-000000000002', 'DEMO-002', 'Funcionário Demonstração 02', 'Analista Administrativo', '2025-03-03'),
+  emp('e0000000-0000-4000-8000-000000000003', 'DEMO-003', 'Funcionário Demonstração 03', 'Operadora de Telemarketing', '2026-01-12'),
+  emp('e0000000-0000-4000-8000-000000000004', 'DEMO-004', 'Funcionário Demonstração 04', 'Supervisor de Operações', '2024-07-01'),
+  emp('e0000000-0000-4000-8000-000000000005', 'DEMO-005', 'Funcionário Demonstração 05', 'Atendente', '2026-02-18'),
+  emp('e0000000-0000-4000-8000-000000000006', 'DEMO-006', 'Funcionário Demonstração 06', 'Auxiliar Logístico', '2023-11-20'),
 ];
 
 function emp(id: string, registration: string, fullName: string, roleTitle: string, admissionDate: string): Employee {
@@ -144,7 +144,7 @@ function period(
   return { id, companyId: COMPANY_ID, competency, label, startsOn, endsOn, businessDays, sundays, holidays, closeOn: null };
 }
 
-/** Espelhos de ponto: os números de Ana são os documentos analisados. */
+/** Espelhos de ponto: os números são dados sintéticos de demonstração. */
 export const demoTimeRecords: TimeRecord[] = [
   timeRecord('70000000-0000-4000-8000-000000000001', 'a0000000-0000-4000-8000-000000000001', 'd0000000-0000-4000-8000-000000000008', {
     normalMinutes: 1088,
@@ -153,7 +153,7 @@ export const demoTimeRecords: TimeRecord[] = [
     dsrBusinessDays: 22,
     dsrSundays: 4,
     source: 'manual',
-    note: 'Admissão em 15/08: recibo mostra referência de 16 dias.',
+    note: 'Cenário fictício: admissão no meio do mês.',
   }),
   timeRecord('70000000-0000-4000-8000-000000000002', 'a0000000-0000-4000-8000-000000000001', 'd0000000-0000-4000-8000-000000000009', {
     normalMinutes: 6891,
@@ -164,7 +164,7 @@ export const demoTimeRecords: TimeRecord[] = [
     dsrSundays: 5,
     overtimes: [{ id: 'o1', kind: 'normal', label: 'Hora extra 100%', minutes: 821, multiplier: 2, appliesDsr: true }],
     source: 'ponto_eletronico',
-    note: 'Espelho do ciclo 21/08 a 19/09.',
+    note: 'Registro de ponto fictício para demonstração.',
   }),
   timeRecord('70000000-0000-4000-8000-000000000003', 'a0000000-0000-4000-8000-000000000001', 'd0000000-0000-4000-8000-000000000010', {
     normalMinutes: 6891,
@@ -176,7 +176,7 @@ export const demoTimeRecords: TimeRecord[] = [
     dsrBusinessDays: 21,
     dsrSundays: 4,
     source: 'ponto_eletronico',
-    note: 'Espelho 21/09-19/10 traz AT 11:47 (707 min). O recibo de outubro foi fechado com 01:20 após ajustes do RH: lançamos o valor do recibo e guardamos a divergência.',
+    note: 'Cenário fictício de divergência entre ponto importado e ajuste manual.',
   }),
   timeRecord('70000000-0000-4000-8000-000000000004', 'a0000000-0000-4000-8000-000000000002', 'd0000000-0000-4000-8000-000000000010', {
     normalMinutes: 7040,
@@ -216,10 +216,10 @@ export const demoParameterSets: ParameterSet[] = [
       hourDivisor: 180,
       vtPercent: 6,
       fgtsPercent: 8,
-      inssBrackets: OBSERVED_INSS_BRACKETS,
+      inssBrackets: DEMO_INSS_BRACKETS,
     },
     origins: origins({ monthlySalary: 'receipt', hourDivisor: 'specification', vtPercent: 'inferred', fgtsPercent: 'specification' }),
-    notes: 'Valores que reproduzem os três holerites analisados.',
+    notes: 'Parâmetros sintéticos para demonstração.',
   },
   {
     id: 'b0000000-0000-4000-8000-000000000002',
@@ -237,7 +237,7 @@ export const demoParameterSets: ParameterSet[] = [
     companyId: COMPANY_ID,
     scope: 'assignment',
     scopeId: 'a0000000-0000-4000-8000-000000000001',
-    name: '039609 — recebimento configurado à parte',
+    name: 'DEMO-001 — recebimento configurado à parte',
     priority: 30,
     competencyFrom: '2026-08',
     competencyTo: null,
@@ -248,46 +248,46 @@ export const demoParameterSets: ParameterSet[] = [
       bonusAmount: 103,
     },
     origins: origins({ monthlySalary: 'receipt', vrAmount: 'receipt', bonusAmount: 'receipt' }),
-    notes: 'Agosto usa payableDays 16; setembro/outubro 30. VR e bônus não têm fórmula comprovada.',
+    notes: 'Cenário sintético com proporcionalidade, VR e bônus para demonstrar parâmetros.',
   },
   {
     id: 'b0000000-0000-4000-8000-000000000005',
     companyId: COMPANY_ID,
     scope: 'assignment',
     scopeId: 'a0000000-0000-4000-8000-000000000001',
-    name: '039609 — agosto/2026 (admissão em 15/08)',
+    name: 'DEMO-001 — agosto/2026 (admissão no meio do mês)',
     priority: 40,
     competencyFrom: '2026-08',
     competencyTo: '2026-08',
     overrides: { payableDays: 16, vrAmount: 12.7, bonusAmount: null, irrfBase: 257.33 },
     origins: origins({ payableDays: 'receipt', vrAmount: 'receipt', irrfBase: 'receipt' }),
-    notes: 'Referência de 16 dias e VR menor vêm do recibo; a regra que os gera não foi comprovada.',
+    notes: 'Valores sintéticos para demonstrar configuração por competência.',
   },
   {
     id: 'b0000000-0000-4000-8000-000000000006',
     companyId: COMPANY_ID,
     scope: 'assignment',
     scopeId: 'a0000000-0000-4000-8000-000000000001',
-    name: '039609 — setembro/2026',
+    name: 'DEMO-001 — setembro/2026',
     priority: 40,
     competencyFrom: '2026-09',
     competencyTo: '2026-09',
     overrides: { bonusAmount: 77, dsrFactor: 0.25, irrfBase: 1243.81 },
     origins: origins({ bonusAmount: 'receipt', dsrFactor: 'receipt', irrfBase: 'receipt' }),
-    notes: 'Bônus de setembro e fator de DSR que reproduz o recibo.',
+    notes: 'Valores sintéticos para demonstrar bônus e DSR.',
   },
   {
     id: 'b0000000-0000-4000-8000-000000000007',
     companyId: COMPANY_ID,
     scope: 'assignment',
     scopeId: 'a0000000-0000-4000-8000-000000000001',
-    name: '039609 — outubro/2026',
+    name: 'DEMO-001 — outubro/2026',
     priority: 40,
     competencyFrom: '2026-10',
     competencyTo: '2026-10',
     overrides: { irrfBase: 1104.79 },
     origins: origins({ irrfBase: 'receipt' }),
-    notes: 'Base de IRRF lida do recibo. Como a fórmula não é dedutível, o valor entra informado e não calculado.',
+    notes: 'Base de IRRF fictícia informada para demonstrar parâmetro manual.',
   },
   {
     id: 'b0000000-0000-4000-8000-000000000004',
@@ -348,10 +348,10 @@ function rubric(
   };
 }
 
-export const demoDefaultParameters = (): PayrollParameters => structuredClone(OBSERVED_PARAMETERS);
+export const demoDefaultParameters = (): PayrollParameters => structuredClone(DEMO_PARAMETERS);
 
 /**
- * Os três recibos analisados, por competência (matrícula 039609).
+ * Valores de referência sintéticos, por competência.
  *
  * Derivados de `HOLERITE_VECTORS` — a mesma fonte dos testes do motor — para que
  * demonstração, testes e seed gravem números idênticos. Não é uma cópia redigitada:
@@ -367,10 +367,10 @@ export const demoReceipts: Record<string, ReceiptTotals> = Object.fromEntries(
       inss: vector.expected.inss,
       inssBase: vector.expected.inssBase,
       fgts: vector.expected.fgts,
-      filename: `Recibo ${vector.competency} (vetor ${vector.id})`,
+      filename: `Amostra sintética ${vector.competency} (vetor ${vector.id})`,
     },
   ]),
 );
 
-/** Matrícula dos holerites usados como referência em todo o projeto. */
-export const demoReferenceRegistration = '039609';
+/** Identificador do funcionário fictício usado como referência na demonstração. */
+export const demoReferenceRegistration = 'DEMO-001';

@@ -34,7 +34,7 @@ import { BrlPipe, CompetencyPipe, DateBrPipe, HhmmPipe } from '../../shared/pipe
  *
  * Tudo aqui é apontamento: durações entram e saem como minutos inteiros (parseDuration /
  * formatDuration) e a tela só mostra HH:MM. Nenhum valor é "harmonizado": o espelho de
- * 21/09–19/10 com 11:47 de atrasos e o recibo de outubro com 01:20 ficam ambos visíveis.
+ * os dados de ponto importados e os ajustes manuais ficam visíveis lado a lado.
  */
 
 type TimeSource = TimeRecord['source'];
@@ -947,7 +947,7 @@ function timeFormOf(record: TimeRecord): TimeForm {
                 [(ngModel)]="form.note"
               ></textarea>
               <p class="hint">
-                É aqui que a divergência documentada fica registrada, ex.: "Espelho 21/09-19/10 traz AT 11:47 (707 min); o recibo de
+                É aqui que divergências de demonstração ficam registradas, por exemplo: "Ponto importado com atraso maior que o valor ajustado;
                 outubro foi fechado com 01:20 após ajustes do RH".
               </p>
             </section>
@@ -1776,7 +1776,7 @@ export class TimeScreenComponent implements OnInit {
             `${cycle.closeOn ?? 'não cadastrado'} · ${cycle.businessDays} dias úteis e ${cycle.sundays} domingos. ` +
             `Durações em HH:MM; colunas "(min)" são o inteiro armazenado. Referência do documento: ciclo ` +
             `${TIME_MIRROR_SAMPLE.period}, fechamento ${TIME_MIRROR_SAMPLE.closeOn}, atrasos ${TIME_MIRROR_SAMPLE.late} ` +
-            `(${this.minLabel(this.mirrorLateMinutes())}) contra o recibo de outubro que descontou 01:20 — divergência mantida nas observações.`,
+            `(${this.minLabel(this.mirrorLateMinutes())}) contra o valor de referência de outubro com 01:20 — divergência mantida nas observações.`,
         },
       ],
     });

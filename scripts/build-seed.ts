@@ -2,7 +2,7 @@
  * Gera `supabase/migrations/0003_seed_demo.sql` a partir dos mesmos módulos que
  * alimentam o modo demo do app (`demo-seed.ts`) e, portanto, do mesmo motor de
  * cálculo. Assim os valores gravados no Postgres são exatamente os números que a
- * demonstração mostra — e que reproduzem os três holerites.
+ * demonstração mostra — e que exercitam os três cenários sintéticos.
  *
  * Uso: npm run seed:sql
  */
@@ -79,7 +79,7 @@ function assertReceipts(): void {
       const got = actual[key];
       if (typeof got !== 'number' || typeof value !== 'number' || Math.abs(got - value) > 0.0001) {
         throw new Error(
-          `${competency} · ${key}: recibo ${value}, motor ${got}. Seed interrompido para não gravar número sem prova.`,
+          `${competency} · ${key}: referência ${value}, motor ${got}. Seed interrompido para não gravar número sem prova.`,
         );
       }
     }
@@ -104,13 +104,13 @@ const lineCompany = new Map(db.lines.map((line) => [line.id, runCompany.get(line
 
 const header = `-- Olerite · 0003 — Seed da demonstração (gerado por scripts/build-seed.ts, não editar à mão)
 -- Espelha src/app/core/data/demo-seed.ts: mesmos uuids, mesmos valores, mesma fórmula.
--- Os três holerites analisados (matrícula 039609, competências 2026-08/09/10) estão aqui
--- com os totais dos recibos: 735,13 · 1.555,60 · 1.429,10.
+-- Os três cenários de demonstração (matrícula DEMO-001, competências 2026-08/09/10) estão aqui
+-- com totais sintéticos de teste.
 
 begin;
 
 insert into companies (id, name, legal_name, tax_id, fiscal_day, hour_divisor) values
-  (${sql(companyId)}, 'Vértex Serviços', 'Vértex Serviços de Contato Ltda.', '12.345.678/0001-90', 30, 180)
+  (${sql(companyId)}, 'Empresa Demonstração', 'Empresa Demonstração Ltda.', null, 30, 180)
 on conflict (id) do nothing;`;
 
 const statements: string[] = [header];
@@ -360,7 +360,7 @@ select ${sql(companyId)}, p.id, 'owner'
 
 commit;
 
--- Conferência rápida dos três holerites:
+-- Conferência rápida dos três cenários:
 --   select l.registration, r.competency, l.gross, l.discounts, l.net, l.inss_base, l.fgts_amount
 --     from payroll_lines l join payroll_runs r on r.id = l.run_id
 --    where l.employee_id = 'e0000000-0000-4000-8000-000000000001'

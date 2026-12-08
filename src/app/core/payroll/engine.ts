@@ -1,11 +1,11 @@
 import type { InssBracket, ParameterSet, PayrollParameters, ParameterOrigin } from '../domain/models';
-import { OBSERVED_PARAMETERS } from './parameter-defaults';
+import { DEMO_PARAMETERS } from './parameter-defaults';
 import { roundMoney, type MoneyRounding } from './money';
 
 /**
  * Motor de cálculo reverso.
  *
- * As fórmulas abaixo são as que reproduzem os três holerites analisados
+ * As fórmulas abaixo são exercitadas pelos três cenários sintéticos
  * (ago/set-out 2026). Nada aqui deve ser tratado como regra oficial da empresa:
  * cada premissa entra como parâmetro editável e sai rastreável em `items` e `trace`.
  */
@@ -247,7 +247,7 @@ export function calculatePayroll(
   } else if (gross > 0) {
     warnings.push({
       code: 'irrf_pending',
-      message: 'Base de IRRF não informada. A fórmula não é dedutível dos recibos analisados, então nada é presumido.',
+      message: 'Base de IRRF não informada. A fórmula não é dedutível dos valores de referência, então nada é presumido.',
     });
   }
   for (const extra of params.otherDeductions ?? []) {
@@ -406,7 +406,7 @@ function hhmm(minutes: number): string {
  * O último conjunto que define a chave é o que vale.
  */
 export function resolveParameters(competency: string, sets: ParameterSet[]): PayrollParameters {
-  let merged: PayrollParameters = structuredClone(OBSERVED_PARAMETERS);
+  let merged: PayrollParameters = structuredClone(DEMO_PARAMETERS);
   for (const set of orderedSets(competency, sets)) {
     merged = { ...merged, ...(set.overrides as Partial<PayrollParameters>) };
     merged.origins = { ...(merged.origins ?? {}), ...(set.origins ?? {}) };

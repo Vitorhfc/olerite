@@ -187,12 +187,11 @@ import { IconComponent } from '../../shared/components/icon';
 
           <button class="btn btn-soft" type="button" (click)="demo()">
             <olerite-icon name="document" [size]="15" />
-            Abrir demonstração com os holerites analisados
+            Abrir demonstração com dados fictícios
           </button>
 
           <p class="hint">
-            Na demonstração tudo fica em memória: nenhum lançamento é salvo. As competências agosto, setembro e outubro de
-            2026 reproduzem os recibos do funcionário 039609.
+            Na demonstração tudo fica em memória: nenhum lançamento é salvo. A demonstração utiliza somente dados fictícios e fica armazenada em memória neste navegador.
           </p>
         </form>
       </section>

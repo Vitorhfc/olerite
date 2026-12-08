@@ -287,7 +287,7 @@ function text(value: string): string | null {
         <div class="form-grid">
           <label class="field">
             <span class="field-label">Matrícula *</span>
-            <input class="input" [class.invalid]="registrationDuplicated()" type="text" [(ngModel)]="form.registration" placeholder="Ex.: 039609" />
+            <input class="input" [class.invalid]="registrationDuplicated()" type="text" [(ngModel)]="form.registration" placeholder="Ex.: DEMO-001" />
           </label>
           <label class="field">
             <span class="field-label">Nome completo *</span>

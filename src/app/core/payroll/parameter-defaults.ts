@@ -7,12 +7,12 @@ import type { InssBracket, PayrollParameters, ParameterOrigin } from '../domain/
  */
 
 /** Faixas efetivamente alcançadas pelos três recibos. As superiores não são comprovadas por documento. */
-export const OBSERVED_INSS_BRACKETS: InssBracket[] = [
+export const DEMO_INSS_BRACKETS: InssBracket[] = [
   { from: 0, to: 1621.0, rate: 7.5, rounding: 'truncate' },
   { from: 1621.0, to: 2902.84, rate: 9, rounding: 'truncate' },
 ];
 
-export const OBSERVED_PARAMETERS: PayrollParameters = {
+export const DEMO_PARAMETERS: PayrollParameters = {
   monthlySalary: 1621.0,
   proportionalityDivisor: 30,
   payableDays: 30,
@@ -26,7 +26,7 @@ export const OBSERVED_PARAMETERS: PayrollParameters = {
   vrAmount: null,
   vrReimbursement: null,
   bonusAmount: null,
-  inssBrackets: OBSERVED_INSS_BRACKETS,
+  inssBrackets: DEMO_INSS_BRACKETS,
   inssRounding: 'truncate',
   fgtsPercent: 8,
   fgtsRounding: 'truncate',

@@ -1,7 +1,7 @@
 /**
  * Aritmética monetária do motor de cálculo.
  *
- * Os holerites analisados truncam centavos em vários pontos (INSS por faixa, VT, FGTS),
+ * Os cenários de demonstração truncam centavos em vários pontos (INSS por faixa, VT, FGTS),
  * então arredondamento não pode ser presumido: todo cálculo de valor passa por um modo explícito.
  */
 

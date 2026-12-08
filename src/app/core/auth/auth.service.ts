@@ -29,8 +29,9 @@ export class AuthService {
   async bootstrap(): Promise<void> {
     const client = this.supabase.get();
     if (!client) {
-      this.user.set(DEMO_USER);
-      this.status.set('signedIn');
+      // Sem Supabase, o acesso à demonstração só ocorre após ação explícita no login.
+      this.user.set(null);
+      this.status.set('signedOut');
       return;
     }
     const { data } = await client.auth.getSession();
@@ -44,9 +45,8 @@ export class AuthService {
     try {
       const client = this.supabase.get();
       if (!client) {
-        this.user.set(DEMO_USER);
-        this.status.set('signedIn');
-        return true;
+        this.error.set('Configure o Supabase ou escolha explicitamente a demonstração.');
+        return false;
       }
       const { error } = await client.auth.signInWithPassword({ email, password });
       if (error) {
@@ -84,8 +84,10 @@ export class AuthService {
       id: session.user.id,
       email: session.user.email ?? '',
       fullName: (session.user.user_metadata?.['full_name'] as string) ?? session.user.email ?? 'Usuário',
-      companyId: demoCompany.id,
-      role: 'admin',
+      // A associação à empresa e o papel devem vir de membership/RLS no backend.
+      // Não conceder empresa ou papel administrativo por inferência no cliente.
+      companyId: '',
+      role: 'viewer',
     });
   }
 }
